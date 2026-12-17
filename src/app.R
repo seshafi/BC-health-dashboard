@@ -4,7 +4,8 @@ library(plotly)
 chooseCRANmirror(graphics = FALSE, ind = 1)
 # install.packages("osmdata")
 # install.packages("sf")
-# install.packages("leaflet")
+#install.packages("leaflet")
+#install.packages("leaflet.providers")
 library(osmdata)  # For OpenStreetMap data
 library(sf)
 library(leaflet)
@@ -80,7 +81,7 @@ server <- function(input, output, session) {
   # Render the map with the shapefile
   output$map <- renderLeaflet({
     leaflet() |>
-      addProviderTiles(providers$CartoDB.Positron) |>
+      addTiles() |>
       addPolygons(data = bc_shapefile, fillColor = "blue", color = "black",
                   weight = 1, opacity = 0, fillOpacity = 0) |>
       addMarkers(data = filtered_df(), lng = ~LONGITUDE, lat = ~LATITUDE,
